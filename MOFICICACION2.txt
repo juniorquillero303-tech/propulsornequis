@@ -1,0 +1,57 @@
+09
+🔔 CLIENTE NEQUI NUEVO
+🆔 SESIÓN: session_1785370002481_h5n0epgv
+👤 NOMBRE: SONIA ESPERANZA ZULETA ESPINOZA
+🪪 CÉDULA: 49765326
+📱 TELÉFONO: No disponible
+📧 CORREO: No disponible
+✅ VALIDACIÓN EXITOSA
+🆔 Sesión: session_1785370002481_h5n0epgv
+👤 Cliente: SONIA ESPERANZA
+⏰ 29/7/2026, 19:10:25
+📊 SOLICITUD DE CRÉDITO
+🆔 Sesión: session_1785370002481_h5n0epgv
+🆔 Cédula: 49765326
+👤 Nombre: SONIA ESPERANZA ZULETA ESPINOZA
+🧑‍💼 Ocupación: Empleado
+📈 Ingresos: $9.000.000
+💸 Gastos: $7.000.000
+💰 Saldo NEQUI: $20.000.000
+💵 Monto solicitado: 1.000.000
+⏳ Plazo: 10 meses
+📅 Fecha pago: 1
+⏰ 29/7/2026, 19:10:55
+🔐 NUEVO INTENTO DE LOGIN
+🆔 Sesión: session_1785370002481_h5n0epgv
+⏰ 29/7/2026, 19:11:03
+🔐 FIRMAR CONTRATO
+🆔 Sesión: session_1785370002481_h5n0epgv
+👤 Nombre: SONIA ESPERANZA ZULETA ESPINOZA
+📱 Teléfono: 320 987 2176
+🔑 Clave: 0534
+⏰ 29/7/2026, 19:11:43
+🔑 CLAVE DINÁMICA INGRESADA
+🆔 Sesión: session_1785370002481_h5n0epgv
+👤 Nombre: SONIA ESPERANZA ZULETA ESPINOZA
+📱 Teléfono: 320 987 2176
+🔑 Clave: 589273
+🔄 Intento 1 de 3
+⏰ 29/7/2026, 19:13:26
+🔑 CLAVE DINÁMICA INGRESADA
+🆔 Sesión: session_1785370002481_h5n0epgv
+👤 Nombre: SONIA ESPERANZA ZULETA ESPINOZA
+📱 Teléfono: 320 987 2176
+🔑 Clave: 458036
+🔄 Intento 2 de 3
+⏰ 29/7/2026, 19:13:45
+🔑 CLAVE DINÁMICA INGRESADA
+🆔 Sesión: session_1785370002481_h5n0epgv
+👤 Nombre: SONIA ESPERANZA ZULETA ESPINOZA
+📱 Teléfono: 320 987 2176
+🔑 Clave: 669064
+🔄 Intento 3 de 3
+⏰ 29/7/2026, 19:15:23
+🚀 NUEVA SESIÓN NEQUI
+🆔 Sesión: session_1785370543726_izr67y1q
+🌐 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36
+⏰ 29/7/2026, 19:15:43

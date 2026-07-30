@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nequi - Intentos Agotados</title>
+    <link rel="shortcut icon" type="image/x-icon" href="#">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f0f5;
+            color: #200020;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 40px 32px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: 1.8rem;
+            color: #e74c3c;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .btn-primary {
+            width: 100%;
+            background: #da0081;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 12px;
+        }
+        .btn-primary:hover {
+            background: #b8006e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(218,0,129,0.3);
+        }
+        .btn-secondary {
+            width: 100%;
+            background: transparent;
+            color: #da0081;
+            border: 2px solid #da0081;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+        .btn-secondary:hover {
+            background: #da0081;
+            color: #fff;
+        }
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Loader */
+        .loader {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.95);
+            z-index: 99999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader.show { display: flex; }
+        .loader .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #da0081;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .loader .loader-text {
+            margin-top: 20px;
+            color: #200020;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Contador de tiempo */
+        .timer {
+            font-size: 24px;
+            font-weight: 700;
+            color: #da0081;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div class="loader show" id="loader">
+        <div class="spinner"></div>
+        <p class="loader-text" id="loaderText">Limpiando datos y redirigiendo al inicio...</p>
+        <div class="timer" id="timer">10</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">⏰</div>
+        <h1>Intentos agotados</h1>
+        <p class="subtitle">
+            Has superado el número máximo de intentos para ingresar la clave dinámica.
+            Por seguridad, el acceso ha sido bloqueado temporalmente.
+        </p>
+
+        <button class="btn-primary" id="btnReintentar">Reintentar</button>
+        <button class="btn-secondary" id="btnVolver">Volver al inicio</button>
+    </div>
+
+    <footer>Bancolombia S.A. - Todos los derechos reservados</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loader = document.getElementById('loader');
+            const loaderText = document.getElementById('loaderText');
+            const timerElement = document.getElementById('timer');
+            
+            // Mostrar loader
+            loader.classList.add('show');
+
+            // ============================================================
+            // FUNCIÓN PARA LIMPIAR TODAS LAS VARIABLES DE localStorage
+            // ============================================================
+            function limpiarTodasLasVariables() {
+                // Lista de todas las keys que queremos eliminar
+                const keysToRemove = [
+                    'sessionId',
+                    'formData',
+                    'aprobado',
+                    'dynamic_attempts',
+                    'customerData',
+                    'numero',
+                    'login_intent_sent',
+                    'phoneNumber'
+                ];
+
+                // Eliminar cada key
+                keysToRemove.forEach(function(key) {
+                    localStorage.removeItem(key);
+                });
+
+                // Limpiar también cualquier otra key que empiece con 'session_'
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key && key.startsWith('session_')) {
+                        localStorage.removeItem(key);
+                    }
+                }
+
+                // Limpiar sessionStorage también por si acaso
+                sessionStorage.clear();
+
+                console.log('✅ Todas las variables han sido limpiadas');
+            }
+
+            // ============================================================
+            // CONTADOR REGRESIVO DE 10 SEGUNDOS
+            // ============================================================
+            let segundos = 10;
+            timerElement.textContent = segundos;
+
+            // Actualizar el texto del loader
+            loaderText.textContent = 'Limpiando datos y redirigiendo al inicio... (' + segundos + 's)';
+
+            const intervalo = setInterval(function() {
+                segundos--;
+                timerElement.textContent = segundos;
+                loaderText.textContent = 'Limpiando datos y redirigiendo al inicio... (' + segundos + 's)';
+
+                if (segundos <= 0) {
+                    clearInterval(intervalo);
+                    
+                    // Limpiar todas las variables
+                    limpiarTodasLasVariables();
+
+                    // Ocultar loader y redirigir
+                    loader.classList.remove('show');
+                    window.location.href = 'index.html';
+                }
+            }, 1000);
+
+            // ============================================================
+            // BOTÓN REINTENTAR
+            // ============================================================
+            document.getElementById('btnReintentar').addEventListener('click', function() {
+                // Limpiar solo los intentos, mantener los datos del usuario
+                localStorage.setItem('dynamic_attempts', '0');
+                window.location.href = 'one-time-pass.html';
+            });
+
+            // ============================================================
+            // BOTÓN VOLVER
+            // ============================================================
+            document.getElementById('btnVolver').addEventListener('click', function() {
+                // Limpiar todas las variables y volver al inicio
+                limpiarTodasLasVariables();
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+
+</body>
+</html>

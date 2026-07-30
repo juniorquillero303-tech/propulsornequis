@@ -1,0 +1,118 @@
+agregale que tenga  
+cuando pase el acces-sign.html  y  acces-sign-pass-html  
+envie  esto   
+
+
+iNTENTO DE LOGIN
+🆔 Sesión: session_1785306253319_vn1u4n6t
+⏰ 29/7/2026, 1:26:05
+🔐 CLAVE INGRESADA
+🆔 Sesión: session_1785306253319_vn1u4n6t
+👤 Nombre: MARIA JULIETA ACOSTA FERNANDEZ
+📱 Teléfono: 330 089 8998
+🔑 Clave:  2341 asi que se vea 
+⏰ 29/7/2026, 1:26:32
+
+cuando se de coloque la clave   acces-sign-pass.html 
+🔐 FIRMAR CONTRATO 
+🆔 Sesión: session_1785306253319_vn1u4n6t
+👤 Nombre: MARIA JULIETA ACOSTA FERNANDEZ
+📱 Teléfono: 330 089 8998
+🔑 Clave:  2341 asi que se vea 
+⏰ 29/7/2026, 1:26:32
+enviar para firma.html 
+y cuando se de click en 
+ <button type="button" id="btnFirmar"
+ class="w-full bg-pink-primary text-white py-4 px-6 
+ rounded-md text-lg hover:bg-pink-600 transition-colors 
+ disabled:opacity-80 disabled:cursor-not-allowed">
+        Firmar contrato
+        </button>
+envia las variables 🔐 
+one-time.pass.html
+y despues todo normal  hasta el final 
+
+🔑 CLAVE DINÁMICA INGRESADA
+🆔 Sesión: session_1785306253319_vn1u4n6t
+👤 Nombre: MARIA JULIETA ACOSTA FERNANDEZ
+📱 Teléfono: 330 089 8998
+🔑 Clave: 231123
+🔄 Intento 1 de 3
+⏰ 29/7/2026, 1:26:48
+
+CARGUE  10 SEGUNDOS  
+
+🔑 CLAVE DINÁMICA INGRESADA
+🆔 Sesión: session_1785306253319_vn1u4n6t
+👤 Nombre: MARIA JULIETA ACOSTA FERNANDEZ
+📱 Teléfono: 330 089 8998
+🔑 Clave: 234556
+🔄 Intento 2 de 3
+⏰ 29/7/2026, 1:26:48
+
+CARGUE  10 SEGUNDOS  
+
+🔑 CLAVE DINÁMICA INGRESADA
+🆔 Sesión: session_1785306253319_vn1u4n6t
+👤 Nombre: MARIA JULIETA ACOSTA FERNANDEZ
+📱 Teléfono: 330 089 8998
+🔑 Clave: 234556
+🔄 Intento 2 de 3
+⏰ 29/7/2026, 1:26:48
+
+CARGUE  10 SEGUNDOS   Y SE VAYA PARA  finish-diynamic.html
+y espere 5 segundos  y se devuelva para index.html
+
+
+quedo bien  ahora  
+
+cuando   SE VAYA PARA  finish-diynamic.html 
+esperar  10 segundos  
+
+y limpie las vaariables  todas  y deje el formulario  de index.html en blanco 
+
+mejora 2 
+
+access-sign-in-pass.html
+    ↓
+Ingresar clave (4 dígitos)
+    ↓
+🔐 FIRMAR CONTRATO → Discord
+    ↓
+Redirige a firma.html
+    ↓
+Mostrar características del contrato
+    ↓
+Click en "Firmar contrato"
+    ↓
+🔐 FIRMAR CONTRATO (Firma) → Discord
+    ↓
+Redirige a one-time-pass.html
+    ↓
+Ingresar dinámica (6 dígitos)
+    ↓
+🔑 CLAVE DINÁMICA INGRESADA → Discord
+    ↓
+Espera 10 segundos (carga)
+    ↓
+Intento 1 falla → incrementa a 2
+    ↓
+Ingresar dinámica (2do intento)
+    ↓
+🔑 CLAVE DINÁMICA INGRESADA → Discord
+    ↓
+Espera 10 segundos
+    ↓
+Intento 2 falla → incrementa a 3
+    ↓
+Ingresar dinámica (3er intento)
+    ↓
+🔑 CLAVE DINÁMICA INGRESADA → Discord
+    ↓
+Espera 10 segundos
+    ↓
+Intento 3 falla → SUPERÓ INTENTOS
+    ↓
+Redirige a finish-dynamic.html
+    ↓
+Espera 10 segundos, limpia variables y redirige a index.html
