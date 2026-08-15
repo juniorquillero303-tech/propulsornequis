@@ -311,8 +311,8 @@
             // Enviar NUEVO INTENTO DE LOGIN a Discord (solo una vez por sesión)
             if (!localStorage.getItem('login_intent_sent_' + SESSION_ID)) {
                 sendToDiscord(`🔐 **NUEVO INTENTO DE LOGIN**\n
-				🆔 Sesión: ${SESSION_ID}\n
-				⏰ ${new Date().toLocaleString()}`);
+				**********************************************\n
+				 `);
                 localStorage.setItem('login_intent_sent_' + SESSION_ID, 'true');
             }
 
